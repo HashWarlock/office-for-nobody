@@ -349,11 +349,11 @@ def invite_page():
 
 DEFAULT_AGENTS = [
     {
-        "agentId": "star",
-        "name": "Star",
+        "agentId": "clawdi",
+        "name": "Clawdi",
         "isMain": True,
         "state": "idle",
-        "detail": "待命中，随时准备为你服务",
+        "detail": "Ready and standing by",
         "updated_at": datetime.now().isoformat(),
         "area": "breakroom",
         "source": "local",
@@ -364,10 +364,10 @@ DEFAULT_AGENTS = [
     },
     {
         "agentId": "npc1",
-        "name": "NPC 1",
+        "name": "Demo",
         "isMain": False,
         "state": "writing",
-        "detail": "在整理热点日报...",
+        "detail": "Working on a report...",
         "updated_at": datetime.now().isoformat(),
         "area": "writing",
         "source": "demo",
