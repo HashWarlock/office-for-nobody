@@ -1,55 +1,48 @@
-// Star Office UI - 布局与层级配置
-// 所有坐标、depth、资源路径统一管理在这里
-// 避免 magic numbers，降低改错风险
+// Clawdi's Lanes — Isometric Arcade Layout
+// All coordinates, depths, and asset paths managed here.
+// Backend contract: area strings (breakroom, writing, error) UNCHANGED.
 
-// 核心规则：
-// - 透明资源（如办公桌）强制 .png，不透明优先 .webp
-// - 层级：低 → sofa(10) → starWorking(900) → desk(1000) → flower(1100)
+// Core rules:
+// - Transparent assets (e.g. lane console) force .png, opaque prefer .webp
+// - Depth by isometric Y: lower on screen = higher depth value
+// - Manual depth overrides per sprite (same system as original)
 
 const LAYOUT = {
-  // === 游戏画布 ===
+  // === Game canvas ===
   game: {
     width: 1280,
     height: 720
   },
 
-  // === 各区域坐标 ===
+  // === Zone coordinates (area strings preserved — backend contract) ===
   areas: {
-    door:        { x: 640, y: 550 },
-    writing:     { x: 320, y: 360 },
-    researching: { x: 320, y: 360 },
-    error:       { x: 1066, y: 180 },
-    breakroom:   { x: 640, y: 360 }
+    door:        { x: 640, y: 580 },   // entry — bottom-center foreground
+    writing:     { x: 290, y: 390 },   // lane console — top-left work zone
+    researching: { x: 290, y: 390 },   // same zone as writing
+    error:       { x: 1050, y: 260 },  // cabinet bank — top-right error zone
+    breakroom:   { x: 640, y: 380 }    // claw machine row — center idle zone
   },
 
-  // === 装饰与家具：坐标 + 原点 + depth ===
+  // === Furniture: coordinates + depth (isometric scene) ===
   furniture: {
-    // 沙发
-    sofa: {
-      x: 670,
-      y: 144,
+    // Claw machine (replaces sofa) — center idle zone
+    clawMachine: {
+      x: 590,
+      y: 130,
       origin: { x: 0, y: 0 },
       depth: 10
     },
 
-    // 新办公桌（透明 PNG 强制）
-    desk: {
+    // Lane console (replaces desk_v2) — transparent PNG forced
+    laneConsole: {
       x: 218,
       y: 417,
       origin: { x: 0.5, y: 0.5 },
       depth: 1000
     },
 
-    // 桌上花盆
-    flower: {
-      x: 310,
-      y: 405,
-      origin: { x: 0.5, y: 0.5 },
-      depth: 1100
-    },
-
-    // Star 在桌前工作（在 desk 下面）
-    starWorking: {
+    // Clawdi at console (replaces starWorking) — below lane console
+    clawdiAtConsole: {
       x: 217,
       y: 333,
       origin: { x: 0.5, y: 0.5 },
@@ -57,38 +50,16 @@ const LAYOUT = {
       scale: 1.32
     },
 
-    // 植物们
-    plants: [
-      { x: 565, y: 178, depth: 5 },
-      { x: 230, y: 185, depth: 5 },
-      { x: 977, y: 496, depth: 5 }
-    ],
-
-    // 海报
-    poster: {
-      x: 252,
-      y: 66,
-      depth: 4
-    },
-
-    // 咖啡机
-    coffeeMachine: {
-      x: 659,
-      y: 397,
-      origin: { x: 0.5, y: 0.5 },
-      depth: 99
-    },
-
-    // 服务器区
-    serverroom: {
+    // Arcade cabinet bank (replaces serverroom) — top-right error zone
+    arcadeCabBank: {
       x: 1021,
       y: 142,
       origin: { x: 0.5, y: 0.5 },
       depth: 2
     },
 
-    // 错误 bug
-    errorBug: {
+    // Tilt bug (replaces error_bug) — bounces between cabinets
+    tiltBug: {
       x: 1007,
       y: 221,
       origin: { x: 0.5, y: 0.5 },
@@ -97,16 +68,46 @@ const LAYOUT = {
       pingPong: { leftX: 1007, rightX: 1111, speed: 0.6 }
     },
 
-    // 同步动画
-    syncAnim: {
+    // Score printer (replaces syncAnim) — foreground right
+    scorePrinter: {
       x: 1157,
       y: 592,
       origin: { x: 0.5, y: 0.5 },
       depth: 40
     },
 
-    // 小猫
-    cat: {
+    // Token dispenser (replaces coffeeMachine) — center
+    tokenDispenser: {
+      x: 659,
+      y: 397,
+      origin: { x: 0.5, y: 0.5 },
+      depth: 99
+    },
+
+    // Arcade decor (replaces plants — 3 slots)
+    arcadeDecor: [
+      { x: 565, y: 178, depth: 5 },
+      { x: 230, y: 185, depth: 5 },
+      { x: 977, y: 496, depth: 5 }
+    ],
+
+    // Neon poster (replaces poster)
+    neonPoster: {
+      x: 252,
+      y: 66,
+      depth: 4
+    },
+
+    // Trophy case (replaces flower)
+    trophyCase: {
+      x: 310,
+      y: 405,
+      origin: { x: 0.5, y: 0.5 },
+      depth: 1100
+    },
+
+    // Arcade cat (replaces cat)
+    arcadeCat: {
       x: 94,
       y: 557,
       origin: { x: 0.5, y: 0.5 },
@@ -114,7 +115,7 @@ const LAYOUT = {
     }
   },
 
-  // === 牌匾 ===
+  // === Plaque ===
   plaque: {
     x: 640,
     y: 720 - 36,
@@ -122,11 +123,11 @@ const LAYOUT = {
     height: 44
   },
 
-  // === 资源加载规则：哪些强制用 PNG（透明资源） ===
+  // === Asset loading rules: which assets force PNG (transparent) ===
   forcePng: {
-    desk_v2: true // 新办公桌必须透明，强制 PNG
+    lane_console: true  // Lane console must be transparent, force PNG
   },
 
-  // === 总资源数量（用于加载进度条） ===
+  // === Total asset count (used for loading progress bar) ===
   totalAssets: 15
 };

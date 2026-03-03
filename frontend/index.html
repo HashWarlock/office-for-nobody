@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clawdi's Pixel Office</title>
+    <title>Clawdi's Lanes</title>
     <style>
         @font-face {
             font-family: 'ArkPixel';
@@ -32,7 +32,7 @@
             max-width: 95vw;
         }
         #game-container {
-            border: 4px solid #e94560;
+            border: 4px solid #00ffcc;
             image-rendering: pixelated;
             width: 1280px;
             height: 720px;
@@ -76,7 +76,7 @@
         }
         #loading-progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #e94560, #ffd700);
+            background: linear-gradient(90deg, #00ffcc, #ffd700);
             width: 0%;
             transition: width 0.3s ease;
         }
@@ -94,12 +94,12 @@
             text-align: center;
             font-family: 'ArkPixel', 'Courier New', monospace;
         }
-        /* 状态控制栏 */
+        /* P1 STATUS control bar */
         #control-bar {
             background: #2c2f3a;
             padding: 10px 10px 12px;
             border-radius: 8px;
-            border: 2px solid #e94560;
+            border: 2px solid #00ffcc;
             box-shadow: 0 4px 20px rgba(0,0,0,0.5);
             width: 380px;
             height: 300px;
@@ -137,16 +137,16 @@
         }
         #control-bar button:hover {
             background: #4a4f5f;
-            border-color: #e94560;
+            border-color: #00ffcc;
         }
-        /* Guest Agent 名单面板（右下角） */
+        /* CO-OP LOBBY guest agent panel */
         #guest-agent-panel {
             width: 360px;
             height: 300px;
             background: #2c2f3a;
             padding: 12px;
             border-radius: 8px;
-            border: 2px solid #e94560;
+            border: 2px solid #00ffcc;
             box-shadow: 0 4px 20px rgba(0,0,0,0.5);
             display: flex;
             flex-direction: column;
@@ -206,23 +206,23 @@
         }
         .guest-agent-buttons button:hover {
             background: #5a5f6f;
-            border-color: #e94560;
+            border-color: #00ffcc;
         }
         .guest-agent-buttons button.leave-btn {
             background: #5a1818;
-            border-color: #e94560;
+            border-color: #00ffcc;
         }
         .guest-agent-buttons button.leave-btn:hover {
             background: #6a2828;
         }
-        /* Memo 区域 - 4:3 小正方形 */
+        /* HIGH SCORE LOG memo panel */
         #memo-panel {
             width: 400px;
             height: 300px;
-            background-image: url('/static/memo-bg.png');
+            background-image: url('/static/scoreboard_bg.png');
             background-size: cover;
             background-position: center;
-            border: 3px solid #e94560;
+            border: 3px solid #00ffcc;
             border-radius: 8px;
             padding: 14px 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.5);
@@ -386,7 +386,7 @@
 <body>
     <!-- 加载遮罩 -->
     <div id="loading-overlay">
-        <div id="loading-text">Loading Clawdi's Pixel Office...</div>
+        <div id="loading-text">Loading Clawdi's Lanes...</div>
         <div id="loading-progress-container">
             <div id="loading-progress-bar"></div>
         </div>
@@ -398,7 +398,7 @@
     <div id="bottom-panels">
         <!-- Memo 面板 -->
         <div id="memo-panel">
-            <div id="memo-title">— Yesterday's Memo —</div>
+            <div id="memo-title">HIGH SCORE LOG</div>
             <div id="memo-date"></div>
             <div class="memo-decoration">─ ─ ─ ─ ─</div>
             <div id="memo-content">
@@ -409,7 +409,7 @@
         
         <!-- 状态控制栏 -->
         <div id="control-bar">
-            <div id="control-bar-title">Clawdi Status</div>
+            <div id="control-bar-title">P1 STATUS</div>
             <div id="control-buttons">
                 <button onclick="setState('idle','Idle')">Idle</button>
                 <button onclick="setState('writing','Working')">Work</button>
@@ -420,7 +420,7 @@
 
         <!-- Guest Agent 名单面板（右下角） -->
         <div id="guest-agent-panel">
-            <div id="guest-agent-panel-title">— Visitors —</div>
+            <div id="guest-agent-panel-title">CO-OP LOBBY</div>
             <div id="guest-agent-list">
                 <div style="color:#9ca3af;font-size:12px;text-align:center;padding:20px 0;">Loading visitors...</div>
             </div>
@@ -526,7 +526,7 @@
                 loadingProgressBar.style.width = percent + '%';
             }
             if (loadingText) {
-                loadingText.textContent = `Loading Clawdi's Pixel Office... ${percent}%`;
+                loadingText.textContent = `Loading Clawdi's Lanes... ${percent}%`;
             }
         }
 
@@ -563,81 +563,81 @@
 
         const BUBBLE_TEXTS = {
             idle: [
-                'Standing by, ears up...',
-                'Ready when you are',
-                'Tidying up the workspace',
-                'Recharging my buffers',
-                'Calm before the next task',
-                'Coffee is hot, ideas are flowing',
-                'Buffing your experience in the background',
+                'Waiting by the lanes...',
+                'Checking the high scores',
+                'Ready to roll',
                 'Status: zen mode',
                 'The cat says: take your time',
-                'Waiting for the next message...'
+                'Buffering next task...',
+                'Insert coin to continue',
+                'Recharging between frames',
+                'Lanes look good today',
+                'Standing by at lane 1'
             ],
-            // writing / researching / executing 都视为“工作”
+            // writing / researching / executing — work zone
             writing: [
-                'Focus mode: do not disturb',
-                'Drafting a response...',
+                'In the zone, lane 1',
+                'Rolling a perfect frame...',
+                'Focus mode: no distractions',
+                'Steady... strike incoming',
                 'Turning complexity into clarity',
-                'Trapping bugs in a cage',
-                'Halfway through, saving progress',
                 'Making every step reversible',
-                'Steady... we got this',
                 'Converge first, then diverge',
-                'Making the system more explainable',
-                'Ship it and iterate'
+                'Draft in progress, do not tilt',
+                'Ship it and iterate',
+                'Ball in the air...'
             ],
             researching: [
+                'Reading lane conditions',
+                'Calculating spin angle',
+                'Studying the competition',
                 'Digging through the evidence',
-                'Distilling info into conclusions',
                 'Found it: the key is right here',
-                'Controlling the variables first',
                 'Investigating: why does it do that?',
-                'Turning hunches into proofs',
                 'Locate first, optimize later',
                 'Drawing the causal graph...'
             ],
             executing: [
-                'Executing: don\'t blink',
+                'Ball is in the air!',
+                'Running the pipeline',
+                'Strike incoming...',
                 'Breaking the task into small wins',
-                'Running the pipeline...',
                 'One-click deploy: here we go',
-                'Letting the results speak',
-                'Ship the MVP, polish later'
+                'Letting the results speak'
             ],
             syncing: [
-                'Syncing: locking today into the cloud',
-                'Backups are peace of mind',
+                'Uploading high scores...',
+                'Printing prize tickets',
+                'Syncing to the cloud',
                 'Writing to disk... don\'t pull the plug',
-                'Handing changes to the timestamps',
                 'Cloud aligned: click',
                 'Don\'t touch anything until sync is done',
                 'Saving future-me from disaster',
                 'One more backup, one less regret'
             ],
             error: [
+                'TILT! Something broke',
+                'Gutter ball, debugging now',
+                'Out of tokens, resetting',
                 'Alert fired: stay calm',
-                'I smell a bug...',
                 'Reproduce first, then fix',
-                'Give me the logs',
                 'Errors are clues, not enemies',
                 'Containing the blast radius',
-                'Stop the bleeding, then operate',
                 'On it: finding root cause now',
                 'Don\'t panic, seen this before',
                 'Alert mode: let the problem reveal itself'
             ],
             cat: [
-                'Meow~',
+                'Meow from lane 2',
+                'Roll me like a bowling ball',
+                'I guard the prize counter',
                 'Purr purr...',
                 'Tail goes swish swish',
-                'Sunbathing is the best',
                 'Oh! A visitor!',
-                'I\'m the office mascot',
                 'Big stretch...',
                 'Is today\'s treat ready?',
                 'Purrrrrr',
-                'Best seat in the house'
+                'Best seat in the arcade'
             ]
         };
 
@@ -1198,9 +1198,9 @@
                                     // 临时更换 bubble 文案
                                     const oldTexts = BUBBLE_TEXTS.writing;
                                     BUBBLE_TEXTS.writing = [
-                                        `Welcome ${newAgent.name} to the office!`,
-                                        `Hi ${newAgent.name}, let's get to work!`,
-                                        `${newAgent.name} has joined. Welcome!`
+                                        `Welcome ${newAgent.name} to the lanes!`,
+                                        `Hi ${newAgent.name}, ready to roll!`,
+                                        `${newAgent.name} has joined. Welcome to Clawdi Lanes!`
                                     ];
                                     showBubble();
                                     // 还原
@@ -1265,44 +1265,44 @@
                 hideLoadingOverlay();
             });
 
-            // cache-busting to avoid stale background on client/CDN
-            // use smaller/new map version provided by user
-            this.load.image('office_bg', '/static/office_bg_small' + (supportsWebP ? '.webp' : '.png') + '?v={{VERSION_TIMESTAMP}}');
-            this.load.spritesheet('star_idle', '/static/star-idle-spritesheet' + getExt('star-idle-spritesheet.png'), { frameWidth: 128, frameHeight: 128 });
-            this.load.spritesheet('star_researching', '/static/star-researching-spritesheet' + getExt('star-researching-spritesheet.png'), { frameWidth: 128, frameHeight: 105 });
+            // Arcade isometric background (replaces office_bg)
+            this.load.image('arcade_iso_bg', '/static/arcade_iso_bg' + (supportsWebP ? '.webp' : '.png') + '?v={{VERSION_TIMESTAMP}}');
+            // Clawdi character animations (replace star_idle / star_researching)
+            this.load.spritesheet('clawdi_idle', '/static/clawdi_idle_spritesheet' + getExt('clawdi_idle_spritesheet.png'), { frameWidth: 128, frameHeight: 128 });
+            this.load.spritesheet('clawdi_researching', '/static/clawdi_researching_spritesheet' + getExt('clawdi_researching_spritesheet.png'), { frameWidth: 128, frameHeight: 105 });
 
-            // Furniture
-            this.load.image('sofa_idle', '/static/sofa-idle' + getExt('sofa-idle.png'));
-            this.load.spritesheet('sofa_busy', '/static/sofa-busy-spritesheet' + getExt('sofa-busy-spritesheet.png'), { frameWidth: 256, frameHeight: 256 });
+            // Claw machine (replaces sofa)
+            this.load.image('claw_machine_idle', '/static/claw_machine_idle' + getExt('claw_machine_idle.png'));
+            this.load.spritesheet('claw_machine_busy', '/static/claw_machine_busy_spritesheet' + getExt('claw_machine_busy_spritesheet.png'), { frameWidth: 256, frameHeight: 256 });
 
-            // Decor
-            this.load.spritesheet('plants', '/static/plants-spritesheet' + getExt('plants-spritesheet.png'), { frameWidth: 160, frameHeight: 160 });
-            this.load.spritesheet('posters', '/static/posters-spritesheet' + getExt('posters-spritesheet.png'), { frameWidth: 160, frameHeight: 160 });
-            this.load.spritesheet('coffee_machine', '/static/coffee-machine-spritesheet' + getExt('coffee-machine-spritesheet.png'), { frameWidth: 230, frameHeight: 230 });
-            this.load.spritesheet('serverroom', '/static/serverroom-spritesheet' + getExt('serverroom-spritesheet.png'), { frameWidth: 180, frameHeight: 251 });
+            // Arcade decor (replaces plants)
+            this.load.spritesheet('arcade_decor', '/static/arcade_decor_spritesheet' + getExt('arcade_decor_spritesheet.png'), { frameWidth: 160, frameHeight: 160 });
+            // Neon poster (replaces posters)
+            this.load.spritesheet('neon_poster', '/static/neon_poster_spritesheet' + getExt('neon_poster_spritesheet.png'), { frameWidth: 160, frameHeight: 160 });
+            // Token dispenser (replaces coffee_machine)
+            this.load.spritesheet('token_dispenser', '/static/token_dispenser_spritesheet' + getExt('token_dispenser_spritesheet.png'), { frameWidth: 230, frameHeight: 230 });
+            // Arcade cabinet bank (replaces serverroom)
+            this.load.spritesheet('arcade_cab_bank', '/static/arcade_cab_bank_spritesheet' + getExt('arcade_cab_bank_spritesheet.png'), { frameWidth: 180, frameHeight: 251 });
 
-            // Error / bug animation: 180x180, 96 frames (repacked grid)
-            this.load.spritesheet('error_bug', '/static/error-bug-spritesheet-grid' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 180, frameHeight: 180 });
+            // Tilt bug animation: 180x180, 96 frames (replaces error_bug)
+            this.load.spritesheet('tilt_bug', '/static/tilt_bug_spritesheet_grid' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 180, frameHeight: 180 });
 
-            // Cat spritesheet: 160x160, 4x4=16 cats
-            this.load.spritesheet('cats', '/static/cats-spritesheet' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 160, frameHeight: 160 });
+            // Arcade cat spritesheet: 160x160, 4x4=16 frames (replaces cats)
+            this.load.spritesheet('arcade_cat', '/static/arcade_cat_spritesheet' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 160, frameHeight: 160 });
 
-            // Desk
-            this.load.image('desk', '/static/desk' + getExt('desk.png'));
+            // Lane console (replaces desk_v2) — force transparent PNG
+            this.load.image('lane_console', '/static/lane_console.png');
 
-            // Star working animation: repacked to grid to avoid WebGL max texture size limits
-            // NOTE: prefer WebP for size, PNG fallback
-            this.load.spritesheet('star_working', '/static/star-working-spritesheet-grid' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 230, frameHeight: 144 });
+            // Clawdi at console animation (replaces star_working)
+            this.load.spritesheet('clawdi_at_console', '/static/clawdi_at_console_grid' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 230, frameHeight: 144 });
 
-            // Sync state animation (256x256, 53 frames)
-            this.load.spritesheet('sync_anim', '/static/sync-animation-spritesheet-grid' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 256, frameHeight: 256 });
+            // Score printer animation (replaces sync_anim, 256x256, 53 frames)
+            this.load.spritesheet('score_printer', '/static/score_printer_spritesheet_grid' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 256, frameHeight: 256 });
 
-            // Memo background image
-            this.load.image('memo_bg', '/static/memo-bg' + (supportsWebP ? '.webp' : '.png'));
-            // New desk image (v2) - force transparent PNG
-            this.load.image('desk_v2', '/static/desk-v2.png');
-            // Flower spritesheet (65x65, 16 frames)
-            this.load.spritesheet('flowers', '/static/flowers-spritesheet' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 65, frameHeight: 65 });
+            // Scoreboard background (replaces memo_bg)
+            this.load.image('scoreboard_bg', '/static/scoreboard_bg' + (supportsWebP ? '.webp' : '.png'));
+            // Trophy case spritesheet (replaces flowers, 65x65, 16 frames)
+            this.load.spritesheet('trophy_case', '/static/trophy_case_spritesheet' + (supportsWebP ? '.webp' : '.png'), { frameWidth: 65, frameHeight: 65 });
 
             // Guest/Demo agent sprites
             this.load.image('guestagent1', '/static/guestagent1.webp?v={{VERSION_TIMESTAMP}}');
@@ -1319,37 +1319,37 @@
 
         function create() {
             game = this;
-            this.add.image(640, 360, 'office_bg');
+            this.add.image(640, 360, 'arcade_iso_bg');
 
-            // Place furniture: Sofa
-            // NOTE: coordinates are interpreted as the TOP-LEFT corner of the sprite
-            sofa = this.add.sprite(670, 144, 'sofa_busy').setOrigin(0, 0);
+            // Claw machine (replaces sofa) — center idle zone
+            sofa = this.add.sprite(590, 130, 'claw_machine_busy').setOrigin(0, 0);
             sofa.setDepth(10);
 
             this.anims.create({
-                key: 'sofa_busy',
-                frames: this.anims.generateFrameNumbers('sofa_busy', { start: 0, end: 47 }),
+                key: 'claw_machine_busy',
+                frames: this.anims.generateFrameNumbers('claw_machine_busy', { start: 0, end: 47 }),
                 frameRate: 12,
                 repeat: -1
             });
+            // Isometric arcade zone coordinates (area strings unchanged — backend contract)
             areas = {
-                door: { x: 640, y: 550 }, // 墙的门（偏下 1/3 位置）
-                writing: { x: 320, y: 360 }, // 左 1/3 中间（办公桌）
-                researching: { x: 320, y: 360 }, // 左 1/3 中间（研究也在办公区
-                error: { x: 1066, y: 180 }, // 右 1/3 上 1/2（服务器区
-                breakroom: { x: 640, y: 360 } // 中间 1/3（沙发
+                door:        { x: 640, y: 580 },   // entry — bottom-center foreground
+                writing:     { x: 290, y: 390 },   // lane console — top-left work zone
+                researching: { x: 290, y: 390 },   // same zone as writing
+                error:       { x: 1050, y: 260 },  // cabinet bank — top-right error zone
+                breakroom:   { x: 640, y: 380 }    // claw machine row — center idle zone
             };
 
-            // 创建 Star 角色精灵动画
+            // Clawdi character sprite animations
             this.anims.create({
-                key: 'star_idle',
-                frames: this.anims.generateFrameNumbers('star_idle', { start: 0, end: 29 }),
+                key: 'clawdi_idle',
+                frames: this.anims.generateFrameNumbers('clawdi_idle', { start: 0, end: 29 }),
                 frameRate: 12,
                 repeat: -1
             });
             this.anims.create({
-                key: 'star_researching',
-                frames: this.anims.generateFrameNumbers('star_researching', { start: 0, end: 95 }),
+                key: 'clawdi_researching',
+                frames: this.anims.generateFrameNumbers('clawdi_researching', { start: 0, end: 95 }),
                 frameRate: 12,
                 repeat: -1
             });
@@ -1364,27 +1364,27 @@
                 });
             }
 
-            star = game.physics.add.sprite(areas.breakroom.x, areas.breakroom.y, 'star_idle');
+            star = game.physics.add.sprite(areas.breakroom.x, areas.breakroom.y, 'clawdi_idle');
             star.setOrigin(0.5);
             star.setScale(1.4);
             star.setAlpha(0.95);
-            star.setDepth(20); // Put Star on top of everything
-            // Default: idle is represented by the sofa animation, so hide Star until non-idle state
+            star.setDepth(20); // Put Clawdi on top of everything
+            // Default: idle is represented by the claw machine animation, so hide Clawdi until non-idle state
             star.setVisible(false);
             star.anims.stop();
 
-            // Start sofa animation (default idle = sofa sitting)
-            if (game.textures.exists('sofa_busy')) {
-                sofa.setTexture('sofa_busy');
-                sofa.anims.play('sofa_busy', true);
+            // Start claw machine animation (default idle = claw machine active)
+            if (game.textures.exists('claw_machine_busy')) {
+                sofa.setTexture('claw_machine_busy');
+                sofa.anims.play('claw_machine_busy', true);
             }
 
-            // 加像素风小牌匾：Clawdi's Office
+            // Arcade neon plaque: CLAWDI LANES
             const plaqueX = config.width / 2;
             const plaqueY = config.height - 36;
-            const plaqueBg = game.add.rectangle(plaqueX, plaqueY, 420, 44, 0x5d4037);
-            plaqueBg.setStrokeStyle(3, 0x3e2723);
-            const plaqueText = game.add.text(plaqueX, plaqueY, 'Clawdi\'s Office', {
+            const plaqueBg = game.add.rectangle(plaqueX, plaqueY, 420, 44, 0x0a0a1e);
+            plaqueBg.setStrokeStyle(3, 0x00ffcc);
+            const plaqueText = game.add.text(plaqueX, plaqueY, 'CLAWDI LANES', {
                 fontFamily: 'ArkPixel, monospace',
                 fontSize: '18px',
                 fill: '#ffd700',
@@ -1392,158 +1392,149 @@
                 stroke: '#000',
                 strokeThickness: 2
             }).setOrigin(0.5);
-            // 牌匾两边加个小装饰（跟随牌匾居中）
-            game.add.text(plaqueX - 190, plaqueY, '⭐', { fontFamily: 'ArkPixel, monospace', fontSize: '20px' }).setOrigin(0.5);
-            game.add.text(plaqueX + 190, plaqueY, '⭐', { fontFamily: 'ArkPixel, monospace', fontSize: '20px' }).setOrigin(0.5);
+            // Arcade decor flanking the plaque
+            game.add.text(plaqueX - 190, plaqueY, '🎮', { fontFamily: 'ArkPixel, monospace', fontSize: '20px' }).setOrigin(0.5);
+            game.add.text(plaqueX + 190, plaqueY, '🎳', { fontFamily: 'ArkPixel, monospace', fontSize: '20px' }).setOrigin(0.5);
 
-            // Random plant at (565,178) (frame 0-15, 160x160 each)
-            const plantFrameCount = 16;
-            const randomPlantFrame = Math.floor(Math.random() * plantFrameCount);
-            const plant = game.add.sprite(565, 178, 'plants', randomPlantFrame).setOrigin(0.5);
-            plant.setDepth(5);
-            plant.setInteractive({ useHandCursor: true });
-            // Expose to global for click handler
-            window.plantSprite = plant;
-            window.plantFrameCount = plantFrameCount;
-            plant.on('pointerdown', () => {
+            // Arcade decor at isometric positions (replaces plants)
+            const arcadeDecorFrameCount = 16;
+            const decor1Frame = Math.floor(Math.random() * arcadeDecorFrameCount);
+            const decor1 = game.add.sprite(565, 178, 'arcade_decor', decor1Frame).setOrigin(0.5);
+            decor1.setDepth(5);
+            decor1.setInteractive({ useHandCursor: true });
+            window.plantSprite = decor1;
+            window.plantFrameCount = arcadeDecorFrameCount;
+            decor1.on('pointerdown', () => {
                 const next = Math.floor(Math.random() * window.plantFrameCount);
                 window.plantSprite.setFrame(next);
             });
 
-            // Random plant at (230,185) (frame 0-15, 160x160 each)
-            const plant2Frame = Math.floor(Math.random() * plantFrameCount);
-            const plant2 = game.add.sprite(230, 185, 'plants', plant2Frame).setOrigin(0.5);
-            plant2.setDepth(5);
-            plant2.setInteractive({ useHandCursor: true });
-            // Expose to global for click handler
-            window.plantSprite2 = plant2;
-            plant2.on('pointerdown', () => {
+            const decor2Frame = Math.floor(Math.random() * arcadeDecorFrameCount);
+            const decor2 = game.add.sprite(230, 185, 'arcade_decor', decor2Frame).setOrigin(0.5);
+            decor2.setDepth(5);
+            decor2.setInteractive({ useHandCursor: true });
+            window.plantSprite2 = decor2;
+            decor2.on('pointerdown', () => {
                 const next = Math.floor(Math.random() * window.plantFrameCount);
                 window.plantSprite2.setFrame(next);
             });
 
-            // Random plant at (977,496) (frame 0-15, 160x160 each)
-            const plant3Frame = Math.floor(Math.random() * plantFrameCount);
-            const plant3 = game.add.sprite(977, 496, 'plants', plant3Frame).setOrigin(0.5);
-            plant3.setDepth(5);
-            plant3.setInteractive({ useHandCursor: true });
-            // Expose to global for click handler
-            window.plantSprite3 = plant3;
-            plant3.on('pointerdown', () => {
+            const decor3Frame = Math.floor(Math.random() * arcadeDecorFrameCount);
+            const decor3 = game.add.sprite(977, 496, 'arcade_decor', decor3Frame).setOrigin(0.5);
+            decor3.setDepth(5);
+            decor3.setInteractive({ useHandCursor: true });
+            window.plantSprite3 = decor3;
+            decor3.on('pointerdown', () => {
                 const next = Math.floor(Math.random() * window.plantFrameCount);
                 window.plantSprite3.setFrame(next);
             });
 
-            // Random poster at (252,66) (random frame from spritesheet)
-            const postersFrameCount = 32; // 640x1280 with 160x160 frames => 4x8 = 32
-            const randomPosterFrame = Math.floor(Math.random() * postersFrameCount);
-            const poster = game.add.sprite(252, 66, 'posters', randomPosterFrame).setOrigin(0.5);
+            // Neon poster at (252,66) (replaces posters)
+            const neonPosterFrameCount = 32;
+            const randomPosterFrame = Math.floor(Math.random() * neonPosterFrameCount);
+            const poster = game.add.sprite(252, 66, 'neon_poster', randomPosterFrame).setOrigin(0.5);
             poster.setDepth(4);
             poster.setInteractive({ useHandCursor: true });
-            // Expose to global for click handler
             window.posterSprite = poster;
-            window.posterFrameCount = postersFrameCount;
+            window.posterFrameCount = neonPosterFrameCount;
             poster.on('pointerdown', () => {
                 const next = Math.floor(Math.random() * window.posterFrameCount);
                 window.posterSprite.setFrame(next);
             });
 
-            // Random cat at (94,557) (frame 0-15, 160x160 each)
-            const catsFrameCount = 16; // 4x4 grid
-            const randomCatFrame = Math.floor(Math.random() * catsFrameCount);
-            const cat = game.add.sprite(94, 557, 'cats', randomCatFrame).setOrigin(0.5);
+            // Arcade cat at (94,557) — guards the prize counter
+            const arcadeCatFrameCount = 16;
+            const randomCatFrame = Math.floor(Math.random() * arcadeCatFrameCount);
+            const cat = game.add.sprite(94, 557, 'arcade_cat', randomCatFrame).setOrigin(0.5);
             cat.setDepth(2000); // top layer
             cat.setInteractive({ useHandCursor: true });
-            // Expose to global for click handler
             window.catSprite = cat;
-            window.catsFrameCount = catsFrameCount;
+            window.catsFrameCount = arcadeCatFrameCount;
             cat.on('pointerdown', () => {
                 const next = Math.floor(Math.random() * window.catsFrameCount);
                 window.catSprite.setFrame(next);
             });
 
-            // Coffee machine at (563,330)
+            // Token dispenser (replaces coffee machine) at (659,397)
             this.anims.create({
-                key: 'coffee_machine',
-                frames: this.anims.generateFrameNumbers('coffee_machine', { start: 0, end: 95 }),
+                key: 'token_dispenser',
+                frames: this.anims.generateFrameNumbers('token_dispenser', { start: 0, end: 95 }),
                 frameRate: 12.5,
                 repeat: -1
             });
-            const coffeeMachine = this.add.sprite(659, 397, 'coffee_machine').setOrigin(0.5);
-            coffeeMachine.setDepth(99);
-            coffeeMachine.anims.play('coffee_machine', true);
+            const tokenDispenser = this.add.sprite(659, 397, 'token_dispenser').setOrigin(0.5);
+            tokenDispenser.setDepth(99);
+            tokenDispenser.anims.play('token_dispenser', true);
 
-            // Server room animation
+            // Arcade cabinet bank (replaces server room)
             this.anims.create({
-                key: 'serverroom_on',
-                frames: this.anims.generateFrameNumbers('serverroom', { start: 0, end: 39 }),
+                key: 'arcade_cab_on',
+                frames: this.anims.generateFrameNumbers('arcade_cab_bank', { start: 0, end: 39 }),
                 frameRate: 6,
                 repeat: -1
             });
-            serverroom = this.add.sprite(1021, 142, 'serverroom', 0).setOrigin(0.5);
+            serverroom = this.add.sprite(1021, 142, 'arcade_cab_bank', 0).setOrigin(0.5);
             serverroom.setDepth(2);
-            // 默认 idle: 静止第0帧
+            // Default idle: static first frame
             serverroom.anims.stop();
             serverroom.setFrame(0);
 
-            // Desk at (218,417) (v2)
-            const desk = this.add.image(218, 417, 'desk_v2').setOrigin(0.5);
-            desk.setDepth(1001);  // desk above starWorking
+            // Lane console (replaces desk_v2) — transparent PNG
+            const laneConsole = this.add.image(218, 417, 'lane_console').setOrigin(0.5);
+            laneConsole.setDepth(1001);  // above clawdi_at_console
 
-            // Random flower pot at (310,405) (65x65 frames, top layer)
-            const flowerFrameCount = 16; // 4x4 65x65 frames
-            const randomFlowerFrame = Math.floor(Math.random() * flowerFrameCount);
-            const flower = this.add.sprite(310, 405, 'flowers', randomFlowerFrame).setOrigin(0.5);
-            flower.setDepth(1100); // highest among desk/starWorking
-            flower.setInteractive({ useHandCursor: true });
-            window.flowerSprite = flower;
-            window.flowerFrameCount = flowerFrameCount;
-            flower.on('pointerdown', () => {
+            // Trophy case (replaces flower pot) at (310,405)
+            const trophyCaseFrameCount = 16;
+            const randomTrophyFrame = Math.floor(Math.random() * trophyCaseFrameCount);
+            const trophyCase = this.add.sprite(310, 405, 'trophy_case', randomTrophyFrame).setOrigin(0.5);
+            trophyCase.setDepth(1100); // highest among lane_console/clawdi_at_console
+            trophyCase.setInteractive({ useHandCursor: true });
+            window.flowerSprite = trophyCase;
+            window.flowerFrameCount = trophyCaseFrameCount;
+            trophyCase.on('pointerdown', () => {
                 const next = Math.floor(Math.random() * window.flowerFrameCount);
                 window.flowerSprite.setFrame(next);
             });
 
-            // Star working at desk (217,333)
+            // Clawdi at lane console (replaces star_working) at (217,333)
             this.anims.create({
-                key: 'star_working',
-                frames: this.anims.generateFrameNumbers('star_working', { start: 0, end: 191 }),
+                key: 'clawdi_at_console',
+                frames: this.anims.generateFrameNumbers('clawdi_at_console', { start: 0, end: 191 }),
                 frameRate: 12,
                 repeat: -1
             });
 
-            // Error / bug animation (96 frames)
+            // Tilt bug animation (replaces error_bug, 96 frames)
             this.anims.create({
-                key: 'error_bug',
-                frames: this.anims.generateFrameNumbers('error_bug', { start: 0, end: 95 }),
+                key: 'tilt_bug',
+                frames: this.anims.generateFrameNumbers('tilt_bug', { start: 0, end: 95 }),
                 frameRate: 12,
                 repeat: -1
             });
 
-            // Error bug character (moves between two points when state=error)
-            const errorBug = this.add.sprite(1007, 221, 'error_bug', 0).setOrigin(0.5);
-            errorBug.setDepth(50); // above serverroom, below desk/bubbles
+            // Tilt bug character (moves between two points when state=error)
+            const errorBug = this.add.sprite(1007, 221, 'tilt_bug', 0).setOrigin(0.5);
+            errorBug.setDepth(50); // above arcade_cab_bank, below lane_console/bubbles
             errorBug.setVisible(false);
-            errorBug.setScale(0.9); // shrink 10%
-            errorBug.anims.play('error_bug', true);
+            errorBug.setScale(0.9);
+            errorBug.anims.play('tilt_bug', true);
             window.errorBug = errorBug;
             window.errorBugDir = 1; // 1 -> to right, -1 -> to left
-            const starWorking = this.add.sprite(217, 333, 'star_working', 0).setOrigin(0.5);
+            const starWorking = this.add.sprite(217, 333, 'clawdi_at_console', 0).setOrigin(0.5);
             starWorking.setVisible(false);
-            starWorking.setScale(1.32);  // +10% (from 1.2 → 1.32)
-            starWorking.setDepth(900);  // starWorking under desk so desk partially covers it
-            // Store reference to starWorking for state logic
+            starWorking.setScale(1.32);
+            starWorking.setDepth(900);  // below lane_console so console partially covers it
             window.starWorking = starWorking;
 
-            // Sync animation sprite at (1157,592)
+            // Score printer animation (replaces sync_anim) at (1157,592)
             this.anims.create({
-                key: 'sync_anim',
-                frames: this.anims.generateFrameNumbers('sync_anim', { start: 1, end: 52 }),
+                key: 'score_printer',
+                frames: this.anims.generateFrameNumbers('score_printer', { start: 1, end: 52 }),
                 frameRate: 12,
                 repeat: -1
             });
-            syncAnimSprite = this.add.sprite(1157, 592, 'sync_anim', 0).setOrigin(0.5);
+            syncAnimSprite = this.add.sprite(1157, 592, 'score_printer', 0).setOrigin(0.5);
             syncAnimSprite.setDepth(40);
-            // default show first frame only
             syncAnimSprite.anims.stop();
             syncAnimSprite.setFrame(0);
 
@@ -1560,7 +1551,7 @@
                 showCoords = !showCoords;
                 coordsOverlay.style.display = showCoords ? 'block' : 'none';
                 coordsToggle.textContent = showCoords ? 'Hide Coords' : 'Show Coords';
-                coordsToggle.style.background = showCoords ? '#e94560' : '#333';
+                coordsToggle.style.background = showCoords ? '#00ffcc' : '#333';
             });
 
             // 允许手机端“拖动/滑动”来Pan View（本质：移动 Phaser Camera）
@@ -1633,7 +1624,7 @@
                 panEnabled = on;
                 if (panToggle) {
                     panToggle.textContent = on ? 'Lock View' : 'Pan View';
-                    panToggle.style.background = on ? '#e94560' : '#333';
+                    panToggle.style.background = on ? '#00ffcc' : '#333';
                 }
                 game.input.setDefaultCursor(on ? 'grab' : 'default');
             }
@@ -1746,7 +1737,7 @@
             if (time - lastFetch > FETCH_INTERVAL) { fetchStatus(); lastFetch = time; }
             if (time - lastGuestAgentsFetch > GUEST_AGENTS_FETCH_INTERVAL) { fetchGuestAgents(); lastGuestAgentsFetch = time; }
 
-            // 兜底：非 idle 时确保机房动画在播，idle 时静止
+            // Fallback: ensure arcade cab animates when active, static when idle
             const effectiveStateForServer = pendingDesiredState || currentState;
             if (serverroom) {
                 if (effectiveStateForServer === 'idle') {
@@ -1755,23 +1746,23 @@
                         serverroom.setFrame(0);
                     }
                 } else {
-                    if (!serverroom.anims.isPlaying || serverroom.anims.currentAnim?.key !== 'serverroom_on') {
-                        serverroom.anims.play('serverroom_on', true);
+                    if (!serverroom.anims.isPlaying || serverroom.anims.currentAnim?.key !== 'arcade_cab_on') {
+                        serverroom.anims.play('arcade_cab_on', true);
                     }
                 }
             }
 
-            // error 状态：显示 bug 动画，并在两点之间来回移动
+            // error state: show tilt bug, ping-pong between two points
             if (window.errorBug) {
                 if (effectiveStateForServer === 'error') {
                     window.errorBug.setVisible(true);
-                    if (!window.errorBug.anims.isPlaying || window.errorBug.anims.currentAnim?.key !== 'error_bug') {
-                        window.errorBug.anims.play('error_bug', true);
+                    if (!window.errorBug.anims.isPlaying || window.errorBug.anims.currentAnim?.key !== 'tilt_bug') {
+                        window.errorBug.anims.play('tilt_bug', true);
                     }
                     // ping-pong move between x=1007 and x=1111 at y=221
                     const leftX = 1007;
                     const rightX = 1111;
-                    const speed = 0.6; // -50% speed
+                    const speed = 0.6;
                     const dir = window.errorBugDir || 1;
                     window.errorBug.x += speed * dir;
                     window.errorBug.y = 221;
@@ -1788,11 +1779,11 @@
                 }
             }
 
-            // Sync animation fallback logic
+            // Score printer fallback logic
             if (syncAnimSprite) {
                 if (effectiveStateForServer === 'syncing') {
-                    if (!syncAnimSprite.anims.isPlaying || syncAnimSprite.anims.currentAnim?.key !== 'sync_anim') {
-                        syncAnimSprite.anims.play('sync_anim', true);
+                    if (!syncAnimSprite.anims.isPlaying || syncAnimSprite.anims.currentAnim?.key !== 'score_printer') {
+                        syncAnimSprite.anims.play('score_printer', true);
                     }
                 } else {
                     if (syncAnimSprite.anims.isPlaying) syncAnimSprite.anims.stop();
@@ -1874,14 +1865,12 @@
                         pendingDesiredState = null;
                         currentState = nextState;
 
-                        // Idle: sofa animation
+                        // Idle: claw machine animation
                         if (nextState === 'idle') {
-                            // Sofa
-                            if (game.textures.exists('sofa_busy')) {
-                                sofa.setTexture('sofa_busy');
-                                sofa.anims.play('sofa_busy', true);
+                            if (game.textures.exists('claw_machine_busy')) {
+                                sofa.setTexture('claw_machine_busy');
+                                sofa.anims.play('claw_machine_busy', true);
                             }
-                            // Hide moving star, hide desk star
                             star.setVisible(false);
                             star.anims.stop();
                             if (window.starWorking) {
@@ -1889,9 +1878,9 @@
                                 window.starWorking.anims.stop();
                             }
                         } else if (nextState === 'error') {
-                            // Error: no working animation at desk
+                            // Error: no working animation at lane console
                             sofa.anims.stop();
-                            sofa.setTexture('sofa_idle');
+                            sofa.setTexture('claw_machine_idle');
                             star.setVisible(false);
                             star.anims.stop();
                             if (window.starWorking) {
@@ -1899,9 +1888,9 @@
                                 window.starWorking.anims.stop();
                             }
                         } else if (nextState === 'syncing') {
-                            // Syncing: also no working animation at desk
+                            // Syncing: no working animation at lane console
                             sofa.anims.stop();
-                            sofa.setTexture('sofa_idle');
+                            sofa.setTexture('claw_machine_idle');
                             star.setVisible(false);
                             star.anims.stop();
                             if (window.starWorking) {
@@ -1909,35 +1898,32 @@
                                 window.starWorking.anims.stop();
                             }
                         } else {
-                            // Non-idle non-error: starWorking animation at desk
+                            // Non-idle non-error: clawdi_at_console animation
                             sofa.anims.stop();
-                            sofa.setTexture('sofa_idle');
-                            // Hide moving star, show desk star
+                            sofa.setTexture('claw_machine_idle');
                             star.setVisible(false);
                             star.anims.stop();
                             if (window.starWorking) {
                                 window.starWorking.setVisible(true);
-                                window.starWorking.anims.play('star_working', true);
+                                window.starWorking.anims.play('clawdi_at_console', true);
                             }
                         }
 
-                        // Server room logic:
+                        // Arcade cabinet bank logic:
                         if (serverroom) {
                             if (nextState === 'idle') {
                                 serverroom.anims.stop();
                                 serverroom.setFrame(0);
                             } else {
-                                serverroom.anims.play('serverroom_on', true);
+                                serverroom.anims.play('arcade_cab_on', true);
                             }
                         }
 
-                        // Sync animation logic:
-                        // default: frame 0
-                        // state=syncing: play from frame 1
+                        // Score printer logic:
                         if (syncAnimSprite) {
                             if (nextState === 'syncing') {
-                                if (!syncAnimSprite.anims.isPlaying || syncAnimSprite.anims.currentAnim?.key !== 'sync_anim') {
-                                    syncAnimSprite.anims.play('sync_anim', true);
+                                if (!syncAnimSprite.anims.isPlaying || syncAnimSprite.anims.currentAnim?.key !== 'score_printer') {
+                                    syncAnimSprite.anims.play('score_printer', true);
                                 }
                             } else {
                                 syncAnimSprite.anims.stop();
@@ -2008,7 +1994,7 @@
                                 star.anims.stop();
                                 if (window.starWorking) {
                                     window.starWorking.setVisible(true);
-                                    window.starWorking.anims.play('star_working', true);
+                                    window.starWorking.anims.play('clawdi_at_console', true);
                                 }
                             }
                         }
@@ -2026,9 +2012,9 @@
                                 window.starWorking.setVisible(false);
                                 window.starWorking.anims.stop();
                             }
-                            if (game.textures.exists('sofa_busy')) {
-                                sofa.setTexture('sofa_busy');
-                                sofa.anims.play('sofa_busy', true);
+                            if (game.textures.exists('claw_machine_busy')) {
+                                sofa.setTexture('claw_machine_busy');
+                                sofa.anims.play('claw_machine_busy', true);
                             }
                         } else {
                             // Arrived at desk area: switch to star_working animation
@@ -2036,10 +2022,10 @@
                             star.anims.stop();
                             if (window.starWorking) {
                                 window.starWorking.setVisible(true);
-                                window.starWorking.anims.play('star_working', true);
+                                window.starWorking.anims.play('clawdi_at_console', true);
                             }
                             sofa.anims.stop();
-                            sofa.setTexture('sofa_idle');
+                            sofa.setTexture('claw_machine_idle');
                         }
                     }
                 }
@@ -2052,7 +2038,7 @@
                 targetX = baseTarget.x + (Math.random() - 0.5) * 60;
                 targetY = baseTarget.y + (Math.random() - 0.5) * 40;
                 star.setVisible(true);
-                star.anims.play('star_idle', true);
+                star.anims.play('clawdi_idle', true);
                 isMoving = true;
                 lastWanderAt = time;
             }
