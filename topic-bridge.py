@@ -39,14 +39,21 @@ AREA_MAP = {
 
 # ── Topics config ───────────────────────────────────────────────────────────
 def load_topics_config():
-    """Load user-defined topic name overrides from topics.json."""
+    """Load topics config; auto-generate from sessions if file missing."""
     if os.path.exists(TOPICS_FILE):
         try:
             with open(TOPICS_FILE, "r") as f:
                 return json.load(f)
         except Exception:
             pass
-    return {}
+
+    # Auto-generate: discover all threads, assign avatars, show all
+    print("[topic-bridge] No topics.json found — auto-discovering topics...", flush=True)
+    cfg = auto_discover_topics()
+    if cfg:
+        save_topics_config(cfg)
+        print(f"[topic-bridge] Generated topics.json with {len(cfg)} topics", flush=True)
+    return cfg
 
 
 def save_topics_config(cfg):
@@ -527,10 +534,11 @@ def main():
 
 
 def auto_discover_topics():
-    """Auto-generate topics config from session data."""
+    """Auto-generate topics config from session data with avatars."""
     threads = discover_threads()
     cfg = {}
-    for tid, meta in threads.items():
+    avatar = 1
+    for tid, meta in sorted(threads.items(), key=lambda x: x[1].get("updatedAt", 0), reverse=True):
         sid = meta.get("sessionId", "")
         sf = find_session_file(sid, tid)
         name = infer_topic_name(sf)
@@ -538,8 +546,45 @@ def auto_discover_topics():
         cfg[tid] = {
             "name": name or f"Topic {tid}",
             "channel": channel,
+            "show": True,
+            "avatar": avatar,
         }
+        avatar = (avatar % 6) + 1  # cycle 1-6
     return cfg
+
+
+def merge_new_threads(topics_cfg):
+    """Check for new threads not yet in topics.json and add them."""
+    threads = discover_threads()
+    added = 0
+    # Find highest avatar in existing config to continue cycling
+    max_avatar = 0
+    for info in topics_cfg.values():
+        if isinstance(info, dict):
+            a = info.get("avatar", 0)
+            if a > max_avatar:
+                max_avatar = a
+    avatar = (max_avatar % 6) + 1
+
+    for tid, meta in threads.items():
+        if tid in topics_cfg:
+            continue
+        sid = meta.get("sessionId", "")
+        sf = find_session_file(sid, tid)
+        name = infer_topic_name(sf)
+        channel = meta.get("deliveryContext", {}).get("channel", "unknown")
+        topics_cfg[tid] = {
+            "name": name or f"Topic {tid}",
+            "channel": channel,
+            "show": True,
+            "avatar": avatar,
+        }
+        avatar = (avatar % 6) + 1
+        added += 1
+    if added:
+        save_topics_config(topics_cfg)
+        print(f"[topic-bridge] Auto-added {added} new topic(s) to topics.json", flush=True)
+    return topics_cfg
 
 
 if __name__ == "__main__":

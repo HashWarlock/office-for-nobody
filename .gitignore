@@ -1,27 +1,26 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.egg-info/
-.venv/
-venv/
-.env
-
 # OS
-.DS_Store
-
+# Python
 # Runtime / local files
-state.json
-agents-state.json
 # keep join-keys.json in repo for first-run demo
+*.backup*
+*.egg-info/
 *.log
+*.original
 *.out
 *.pid
-*.backup*
-*.original
-cloudflared.pid
-cloudflared.out
-healthcheck.log
+*.py[cod]
+*.pyd
+*.pyo
+.DS_Store
+.env
+.venv/
+__pycache__/
+agents-state.json
 backend.log
+cloudflared.out
+cloudflared.pid
 frontend/office_bg.png
+healthcheck.log
+state.json
+topics.json
+venv/
